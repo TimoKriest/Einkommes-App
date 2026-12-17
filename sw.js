@@ -1,6 +1,6 @@
 /* Einkommensverlauf – Offline-Speicher der App-Dateien.
    Bei jeder neuen Version VERSION hier UND in app.js erhöhen. Die Einträge (localStorage) sind davon nicht betroffen. */
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const CACHE = "einkommen-" + VERSION;
 const ASSETS = [
   "./", "index.html", "app.css", "app.js", "manifest.webmanifest",

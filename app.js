@@ -3,7 +3,7 @@
 (() => {
 "use strict";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const SCHEMA = 2;                       // Datenformat. Bei Änderungen erhöhen und migrate() ergänzen.
 const KEY = "eink.data", META = "eink.meta", UIK = "eink.ui3", PREV = "eink.prev";
 const DAY = 864e5, YEAR = 365.25 * DAY;
@@ -695,7 +695,7 @@ function render() {
   app.innerHTML = ready ? v() : "";
   const tab = PARENT[r] || r;
   for (const a of $$("nav.main a")) { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
-  document.title = {uebersicht: "Einkommen", analyse: "Analyse", eintraege: "Einträge", kaufkraft: "Kaufkraft", stundenlohn: "Stundenlohn", wachstum: "Wachstum", brutto: "Dein Brutto", ziel: "Gehaltsziel", einstellungen: "Einstellungen"}[r] + " · Einkommen";
+  document.title = r === "uebersicht" ? "Einkommen" : {uebersicht: "Einkommen", analyse: "Analyse", eintraege: "Einträge", kaufkraft: "Kaufkraft", stundenlohn: "Stundenlohn", wachstum: "Wachstum", brutto: "Dein Brutto", ziel: "Gehaltsziel", einstellungen: "Einstellungen"}[r] + " · Einkommen";
   if (r === "uebersicht") { applyFocus(); if (SEL != null) drawSel(); }
 }
 
